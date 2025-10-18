@@ -1,0 +1,48 @@
+{
+  "scan_metadata": {
+    "repository": "https://github.com/GitGuardian/sample_secrets",
+    "branch": "default",
+    "scan_date": "2025-10-18T19:25:17.007304",
+    "commits_scanned": 7,
+    "commits_analyzed": 6,
+    "total_findings": 4
+  },
+  "findings": [
+    {
+      "commit_hash": "d95287b420366311433f4610b94a2c0844f4dce3",
+      "file_path": "postgres_model.js",
+      "line_number": 5,
+      "snippet": "var pg_pass=\"sup3rstr0ngpass1ForGG\";",
+      "finding_type": "PostgreSQL Password",
+      "confidence": "HIGH",
+      "rationale": "Hardcoded PostgreSQL password found in the source code. The value 'sup3rstr0ngpass1ForGG' does not appear to be a placeholder or test data."
+    },
+    {
+      "commit_hash": "d95287b420366311433f4610b94a2c0844f4dce3",
+      "file_path": "postgres_model.js",
+      "line_number": 7,
+      "snippet": "var mongo_uri = \"mongodb+srv://testuser:hub24aoeu@gg-is-awesome-gg273.mongodb.net/test?retryWrites=true&w=majority\";",
+      "finding_type": "MongoDB Connection String",
+      "confidence": "HIGH",
+      "rationale": "Hardcoded MongoDB connection string containing a username 'testuser' and password 'hub24aoeu'. The password value does not appear to be a placeholder or test data."
+    },
+    {
+      "commit_hash": "ed668f58037cc4ac6cd7e1f3a9f9206e00e2d4c4",
+      "file_path": "bucket_s3.py",
+      "line_number": 16,
+      "snippet": "MONGO_URI = \"mongodb+srv://testuser:hub24aoeu@gg-is-awesome-gg273.mongodb.net/test?retryWrites=true&w=majority\"",
+      "finding_type": "MongoDB Connection String",
+      "confidence": "HIGH",
+      "rationale": "Hardcoded MongoDB connection string containing a username 'testuser' and password 'hub24aoeu'. The password value does not appear to be a placeholder or test data."
+    },
+    {
+      "commit_hash": "72f00a62423e1c26a8ab0675bd718acc8c6ce11e",
+      "file_path": "bucket_s3.py",
+      "line_number": 8,
+      "snippet": "database = aws_lib.connect(\"AKIAF6BAFJKR45SAWSZ5\", \"hjshnk5ex5u34565AWS654/JKGjhz545d89sjkja\")",
+      "finding_type": "AWS Access Key and Secret Key",
+      "confidence": "HIGH",
+      "rationale": "Hardcoded AWS Access Key ID ('AKIAF6BAFJKR45SAWSZ5') which follows the 'AKIA' prefix pattern, and a corresponding Secret Access Key ('hjshnk5ex5u34565AWS654/JKGjhz545d89sjkja') which is a long, base64-encoded-like string. Neither value appears to be a placeholder or test data."
+    }
+  ]
+}
